@@ -197,7 +197,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
 </head>
 <body>
 
-<div class="ribbon" id="liveStatus" role="status"><span class="live-dot"></span><b>devストアに接続中…</b>　kakino-x0dwzlmg.myshopify.com（Storefront API 2026-01）</div>
+<div class="ribbon" id="liveStatus" role="status"><span class="live-dot"></span><b>devストアに接続中…</b>　national-point-leather-test.myshopify.com（Storefront API 2026-01）</div>
 
 <header class="site">
   <div class="site-in">
@@ -260,7 +260,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
       <div class="sec-head">
         <div class="en">HOW IT CONNECTS</div>
         <div class="jp">API連携の仕組み — 表示はオリジナル、データと決済はShopify</div>
-        <p>このページはモック表示ではありません。商品取得・カート作成・数量変更はすべて <code>kakino-x0dwzlmg.myshopify.com/api/2026-01/graphql.json</code> へのStorefront API呼び出しで、カート作成時にShopifyが発行する <code>checkoutUrl</code> へ遷移してdevストアの実チェックアウトに入ります。コードに入っているのはブラウザ埋め込み前提の公開用トークンのみで、秘密用トークンは使っていません。</p>
+        <p>このページはモック表示ではありません。商品取得・カート作成・数量変更はすべて <code>national-point-leather-test.myshopify.com/api/2026-01/graphql.json</code> へのStorefront API呼び出しで、カート作成時にShopifyが発行する <code>checkoutUrl</code> へ遷移してdevストアの実チェックアウトに入ります。コードに入っているのはブラウザ埋め込み前提の公開用トークンのみで、秘密用トークンは使っていません。</p>
       </div>
       <div class="flow">
         <div class="box"><div class="en">THIS PAGE</div><p>商品一覧・詳細・カート画面はオリジナルデザインの静的HTML。GitHub Pagesにそのまま置ける構成で、サーバーは持ちません。</p></div>
@@ -291,7 +291,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
         <b>このページ1ファイルが、そのままGitHub Pagesのテスト環境になります。</b>
         <ul>
           <li>公開先：GitHubリポジトリ <code>national-point-shopify-test</code> ／ <code>https://kakino70.github.io/national-point-shopify-test/</code></li>
-          <li>接続先：Shopify devストア「kakino」（kakino-x0dwzlmg.myshopify.com）のHeadlessチャネル。アウトドア版（タグ national-point-outdoor-test）とはタグで分離し、同じストア・同じ公開用トークンを共用します。</li>
+          <li>接続先：Shopify devストア「kakino」（national-point-leather-test.myshopify.com）のHeadlessチャネル。アウトドア版（タグ national-point-outdoor-test）とはタグで分離し、同じストア・同じ公開用トークンを共用します。</li>
           <li>商品データの変更はdevストアの管理画面側で行い、ページは再読み込みで追従します。ページ側の更新は <code>index.html</code> の差し替えだけです。</li>
           <li>devストアのため、チェックアウトはテスト決済専用です。実際の課金・発送は行われません。</li>
           <li>商品写真：現行ショップの写真を全11商品・計30枚、devストアへ登録済みです。ボンバーは色違い6枚を登録し、詳細画面でカラーを選ぶと写真が切り替わります。</li>
@@ -310,7 +310,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
 
 <footer>
   <div class="f-brand">NATIONAL POINT</div>
-  <p>本ページはShopify devストア「kakino」（kakino-x0dwzlmg.myshopify.com）にStorefront APIで実接続した連携テスト環境です。商品名・価格・在庫可否・カート・チェックアウトはすべてdevストア側の実データ／実画面で、テスト注文専用のため実際の決済・発送は行われません。商品写真は現行ショップの写真をdevストアへ登録し、Storefront API経由で表示しています（ヒーローはイラスト素材です）。</p>
+  <p>本ページはShopify devストア「kakino」（national-point-leather-test.myshopify.com）にStorefront APIで実接続した連携テスト環境です。商品名・価格・在庫可否・カート・チェックアウトはすべてdevストア側の実データ／実画面で、テスト注文専用のため実際の決済・発送は行われません。商品写真は現行ショップの写真をdevストアへ登録し、Storefront API経由で表示しています（ヒーローはイラスト素材です）。</p>
 </footer>
 
 <div class="scrim" id="scrim"></div>
@@ -325,8 +325,8 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
 "use strict";
 /* ===== Shopify devストア実接続（Storefront API 2026-01） =====
    公開用トークンはブラウザ埋め込み前提のもの。秘密用トークンは使わない。 */
-var SHOP_DOMAIN = "kakino-x0dwzlmg.myshopify.com";
-var STOREFRONT_TOKEN = "7858b0945280b200e7b664a2aa24c36e";
+var SHOP_DOMAIN = "national-point-leather-test.myshopify.com";
+var STOREFRONT_TOKEN = "e87e19181697acd36436a8130c097151";
 var API_URL = "https://" + SHOP_DOMAIN + "/api/2026-01/graphql.json";
 var PRODUCT_TAG = "national-point-test";
 
@@ -715,7 +715,7 @@ document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeC
 
 var SAMPLES = {
   products: [
-"POST https://kakino-x0dwzlmg.myshopify.com/api/2026-01/graphql.json",
+"POST https://national-point-leather-test.myshopify.com/api/2026-01/graphql.json",
 "Header: X-Shopify-Storefront-Access-Token: {公開用トークン}",
 "",
 "query {",
@@ -764,7 +764,7 @@ var SAMPLES = {
 "",
 "window.location.href = cart.checkoutUrl;",
 "",
-"# 例: https://kakino-x0dwzlmg.myshopify.com/cart/c/…?key=…",
+"# 例: https://national-point-leather-test.myshopify.com/cart/c/…?key=…",
 "# devストアのためテスト決済専用（実課金なし）。",
 "# 注文が入ると管理画面に記録され、在庫が実際に減る。"
   ].join("\n")
