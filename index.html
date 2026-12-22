@@ -104,6 +104,12 @@ section{padding:74px 0 10px}
 .back-btn:hover{color:#fff}
 .detail{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:10px 0 30px}
 .detail .tile{aspect-ratio:4/5}
+.detail-media{min-width:0}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.thumbs button{width:72px;aspect-ratio:4/5;padding:0;border:1px solid var(--line);background:var(--panel);overflow:hidden;opacity:.62}
+.thumbs button.sel{border-color:var(--accent);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.photo-count{color:var(--faint);font-size:12px;letter-spacing:.1em;margin-top:10px;text-align:center}
 .detail .cat{font-size:11px;letter-spacing:.28em;color:var(--accent)}
 .detail h2{font-size:clamp(22px,3.4vw,32px);font-weight:500;line-height:1.5;color:#fff;margin:12px 0}
 .detail .d-price{font-family:"Cormorant Garamond",serif;font-size:38px;color:#fff}
@@ -151,11 +157,14 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
 .scrim.open{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg2);z-index:61;transform:translateX(102%);visibility:hidden;transition:transform .3s ease,visibility 0s .3s;display:flex;flex-direction:column}
 .drawer.open{transform:none;visibility:visible;transition:transform .3s ease}
+.drawer[hidden]{display:none}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
 .drawer-head h2{font-size:16px;letter-spacing:.14em;color:#fff;font-weight:500}
 .drawer-head button{background:none;border:0;color:var(--sub);width:42px;height:42px;font-size:20px}
 .drawer-body{flex:1;overflow-y:auto;padding:8px 22px}
 .line-item{padding:20px 0;border-bottom:1px solid var(--line)}
+.li-top{display:flex;gap:14px;align-items:flex-start}
+.li-thumb{width:54px;aspect-ratio:4/5;object-fit:cover;flex:none;background:var(--panel)}
 .line-item .li-name{color:#fff;font-size:14px;line-height:1.6}
 .line-item .li-var{color:var(--sub);font-size:12px;margin-top:2px}
 .line-item .li-row{display:flex;align-items:center;gap:12px;margin-top:12px}
@@ -207,7 +216,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
     <div class="hero-in">
       <p class="kicker">NATIONAL POINT — SHOPIFY STOREFRONT API LIVE</p>
       <h1>Leather,<br /><em>connected.</em></h1>
-      <p class="lead">National Point向け構成モックを、Shopify devストア「kakino」に<b>実接続</b>したテスト環境です。TOUR RECORDのレザージャケット11商品・24バリエーション（全バリエーション在庫3点で登録）の商品名・価格・在庫可否は <b>Storefront API</b> の実データ、カートは <b>Cart API</b> で作成し、「購入手続きへ」でdevストアの<b>実チェックアウト</b>へ遷移します。</p>
+      <p class="lead">National Point向け構成モックを、Shopify devストア「kakino」に<b>実接続</b>したテスト環境です。TOUR RECORDのレザージャケット11商品・24バリエーション（全バリエーション在庫3点で登録）の商品名・価格・在庫可否・商品写真は <b>Storefront API</b> の実データ、カートは <b>Cart API</b> で作成し、「購入手続きへ」でdevストアの<b>実チェックアウト</b>へ遷移します。</p>
       <div class="hero-cta">
         <button class="btn solid" type="button" id="ctaShop">商品を見る</button>
         <button class="btn" type="button" id="ctaApi">API連携の仕組み</button>
@@ -215,6 +224,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
       <div class="hero-meta">
         <span><b id="heroCount">—</b>アイテム（devストア実データ）</span>
         <span><b>24</b>バリエーション／各在庫3点</span>
+        <span><b id="heroPhotos">—</b>枚の商品写真（devストア登録済み）</span>
         <span><b>tag:</b>national-point-test</span>
       </div>
     </div>
@@ -225,7 +235,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
       <div class="sec-head">
         <div class="en">COLLECTION</div>
         <div class="jp">商品一覧 — devストアの実データをStorefront APIで取得</div>
-        <p>ここに並ぶ商品は、devストア「kakino」に登録された内容を <code>products(query: "tag:national-point-test")</code> で取得した実データです。管理画面で価格や在庫を変えれば、再読み込みでここに反映されます。devストア側に商品写真がまだ無いため、写真の代わりにカラーと品番（handle）のタイルを表示しています。写真を登録すれば自動で切り替わります。在庫数はAPI権限の都合で取得できないため、在庫あり／なしの表示です（登録時は全バリエーション在庫3点）。</p>
+        <p>ここに並ぶ商品は、devストア「kakino」に登録された内容を <code>products(query: "tag:national-point-test")</code> で取得した実データです。管理画面で価格や在庫を変えれば、再読み込みでここに反映されます。商品写真も現行ショップの写真をdevストアへ登録済み（全11商品・計30枚）で、<code>featuredImage</code> / <code>images</code> で取得して表示しています。詳細画面では登録写真のサムネイル切り替えと、カラー／サイズ選択に応じた写真表示ができます。在庫数はAPI権限の都合で取得できないため、在庫あり／なしの表示です（登録時は全バリエーション在庫3点）。</p>
       </div>
       <div class="toolbar">
         <div class="filters" role="group" aria-label="素材で絞り込み">
@@ -260,7 +270,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
         <div class="box"><div class="en">CHECKOUT</div><p>住所・配送・決済はShopifyの実チェックアウト画面。devストアのためテスト注文専用で、実際の決済・発送は行われません。</p></div>
       </div>
       <div class="steps">
-        <div class="step-card"><span class="n">STEP 1 — 完了</span><h3>devストアに商品を登録</h3><p>現行ショップの24掲載を、サイズ・色違いをまとめた11商品・24バリエーションとして登録済み。全バリエーション在庫3点、タグ <code>national-point-test</code>、Headlessチャネルへ公開済みです。</p></div>
+        <div class="step-card"><span class="n">STEP 1 — 完了</span><h3>devストアに商品を登録</h3><p>現行ショップの24掲載を、サイズ・色違いをまとめた11商品・24バリエーションとして登録済み。全バリエーション在庫3点、タグ <code>national-point-test</code>、Headlessチャネルへ公開済みで、現行ショップの商品写真も全11商品・計30枚を登録済みです。</p></div>
         <div class="step-card"><span class="n">STEP 2 — このページ</span><h3>Storefront APIで表示・カート</h3><p>一覧・詳細は <code>products</code> クエリ、カートは <code>cartCreate</code> / <code>cartLinesAdd</code> / <code>cartLinesUpdate</code> / <code>cartLinesRemove</code> で実操作しています。</p></div>
         <div class="step-card"><span class="n">STEP 3 — テスト注文</span><h3>実チェックアウトで注文確認</h3><p>「購入手続きへ」からdevストアのチェックアウトでテスト決済まで進めます。注文はdevストアの管理画面に記録され、在庫も実際に減ります。</p></div>
       </div>
@@ -284,7 +294,7 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
           <li>接続先：Shopify devストア「kakino」（kakino-x0dwzlmg.myshopify.com）のHeadlessチャネル。アウトドア版（タグ national-point-outdoor-test）とはタグで分離し、同じストア・同じ公開用トークンを共用します。</li>
           <li>商品データの変更はdevストアの管理画面側で行い、ページは再読み込みで追従します。ページ側の更新は <code>index.html</code> の差し替えだけです。</li>
           <li>devストアのため、チェックアウトはテスト決済専用です。実際の課金・発送は行われません。</li>
-          <li>次の整備候補：devストアへの商品写真登録（登録されればこのページのタイルが自動で写真に切り替わります）。</li>
+          <li>商品写真：現行ショップの写真を全11商品・計30枚、devストアへ登録済みです。ボンバーは色違い6枚を登録し、詳細画面でカラーを選ぶと写真が切り替わります。</li>
         </ul>
       </div>
     </section>
@@ -300,11 +310,11 @@ footer p{color:var(--faint);font-size:12.5px;max-width:760px;margin:18px auto 0;
 
 <footer>
   <div class="f-brand">NATIONAL POINT</div>
-  <p>本ページはShopify devストア「kakino」（kakino-x0dwzlmg.myshopify.com）にStorefront APIで実接続した連携テスト環境です。商品名・価格・在庫可否・カート・チェックアウトはすべてdevストア側の実データ／実画面で、テスト注文専用のため実際の決済・発送は行われません。devストアに商品写真が未登録のため、写真の代わりにカラー／品番タイルを表示しています（ヒーローはイラスト素材です）。</p>
+  <p>本ページはShopify devストア「kakino」（kakino-x0dwzlmg.myshopify.com）にStorefront APIで実接続した連携テスト環境です。商品名・価格・在庫可否・カート・チェックアウトはすべてdevストア側の実データ／実画面で、テスト注文専用のため実際の決済・発送は行われません。商品写真は現行ショップの写真をdevストアへ登録し、Storefront API経由で表示しています（ヒーローはイラスト素材です）。</p>
 </footer>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="カート">
+<aside class="drawer" id="drawer" aria-label="カート" hidden>
   <div class="drawer-head"><h2>カート（devストア）</h2><button type="button" id="cartClose" aria-label="カートを閉じる">×</button></div>
   <div class="drawer-body" id="cartBody"></div>
   <div class="drawer-foot" id="cartFoot"></div>
@@ -324,7 +334,7 @@ var PRODUCTS = [];
 var loadState = "loading";
 var cart = null;
 var cartBusy = false;
-var currentDetail = null, detailVariantId = null, detailQty = 1;
+var currentDetail = null, detailVariantId = null, detailQty = 1, detailImgUrl = null;
 var filterState = "all", sortState = "rec", queryState = "";
 
 function yen(n){ return "¥" + Math.round(n).toLocaleString("ja-JP"); }
@@ -358,10 +368,10 @@ var PRODUCTS_QUERY =
   'query { products(first: 30, query: "tag:' + PRODUCT_TAG + '") { nodes {' +
   ' title handle description productType tags availableForSale' +
   ' featuredImage { url altText }' +
-  ' images(first: 5) { nodes { url altText } }' +
+  ' images(first: 10) { nodes { url altText } }' +
   ' variants(first: 30) { nodes { id title availableForSale quantityAvailable' +
   '   price { amount currencyCode } compareAtPrice { amount currencyCode }' +
-  '   selectedOptions { name value } } } } } }';
+  '   selectedOptions { name value } image { url altText } } } } } }';
 
 function materialOf(p){
   var t = p.title || "";
@@ -380,11 +390,12 @@ function normalize(node){
     productType: node.productType || "", tags: node.tags || [],
     availableForSale: !!node.availableForSale, material: materialOf(node),
     imgs: apiImgs,
-    alt: (node.featuredImage && node.featuredImage.altText) || node.title,
+    alt: node.title,
     variants: (node.variants.nodes || []).map(function(v){
       return { id: v.id, title: v.title, available: !!v.availableForSale,
         qty: (typeof v.quantityAvailable === "number" ? v.quantityAvailable : null),
         price: parseFloat(v.price.amount),
+        img: (v.image && v.image.url) || null,
         options: v.selectedOptions || [] };
     })
   };
@@ -402,15 +413,16 @@ function monoOf(p){
   var h = p.handle.replace(/-/g, " ").split(" ");
   return ((h[0] || "N").charAt(0) + (h[1] || "P").charAt(0)).toUpperCase();
 }
-function tileHtml(p, note){
-  if (p.imgs.length) return '<img src="' + esc(p.imgs[0]) + '" alt="' + esc(p.alt) + '" loading="lazy" />';
+function tileHtml(p, note, imgUrl){
+  var src = imgUrl || p.imgs[0];
+  if (src) return '<img src="' + esc(src) + '" alt="' + esc(p.alt) + '" loading="lazy" />';
   var sw = colorsOf(p).map(function(c){
     return '<span class="sw" title="' + esc(c) + '" style="background:' + (COLOR_HEX[c] || "#555") + '"></span>';
   }).join("");
   return '<span class="mono">' + esc(monoOf(p)) + '</span>' +
     '<span class="swatches">' + sw + '</span>' +
     '<span class="t-handle">' + esc(p.handle) + '</span>' +
-    (note ? '<span class="t-note">写真はdevストア未登録 — 登録されれば自動表示</span>' : "");
+    (note ? '<span class="t-note">写真はdevストア未登録</span>' : "");
 }
 
 function setStatus(html, isError){
@@ -426,15 +438,18 @@ function loadProducts(){
     var now = new Date();
     var hh = ("0"+now.getHours()).slice(-2), mm = ("0"+now.getMinutes()).slice(-2), ss = ("0"+now.getSeconds()).slice(-2);
     var varCount = PRODUCTS.reduce(function(a,p){ return a + p.variants.length; }, 0);
+    var photoCount = PRODUCTS.reduce(function(a,p){ return a + p.imgs.length; }, 0);
     setStatus("<b>LIVE — devストア接続中</b>　" + SHOP_DOMAIN +
-      "　｜　商品 " + PRODUCTS.length + "件・" + varCount + "バリエーション取得　｜　最終取得 " + hh + ":" + mm + ":" + ss +
+      "　｜　商品 " + PRODUCTS.length + "件・" + varCount + "バリエーション・写真" + photoCount + "枚取得　｜　最終取得 " + hh + ":" + mm + ":" + ss +
       "　｜　テスト店舗のため実決済は行われません", false);
     document.getElementById("heroCount").textContent = PRODUCTS.length;
+    document.getElementById("heroPhotos").textContent = photoCount;
     renderGrid();
   }).catch(function(err){
     loadState = "error"; PRODUCTS = [];
     setStatus("<b>devストアに接続できませんでした</b>　" + esc(err.message) + "　— サンプル表示には戻しません。再試行してください。", true);
     document.getElementById("heroCount").textContent = "—";
+    document.getElementById("heroPhotos").textContent = "—";
     renderGrid();
   });
 }
@@ -519,6 +534,7 @@ function openDetail(handle){
   currentDetail = p; detailQty = 1;
   var first = p.variants.filter(function(v){ return v.available; })[0] || p.variants[0];
   detailVariantId = first ? first.id : null;
+  detailImgUrl = (first && first.img) || p.imgs[0] || null;
   renderDetail();
   showView("detail");
 }
@@ -536,8 +552,16 @@ function renderDetail(){
       (x.id === detailVariantId ? ' class="sel"' : "") +
       (x.available ? "" : " disabled") + ">" + esc(x.title) + (x.available ? "" : "（SOLD OUT）") + "</button>";
   }).join("");
+  var thumbs = p.imgs.length > 1
+    ? '<div class="thumbs" role="group" aria-label="商品写真の切り替え">' + p.imgs.map(function(u, i){
+        var sel = detailImgUrl && u.split("?")[0] === detailImgUrl.split("?")[0];
+        return '<button type="button" data-img="' + esc(u) + '"' + (sel ? ' class="sel"' : "") +
+          ' aria-label="写真' + (i + 1) + 'を表示"><img src="' + esc(u) + '" alt="" loading="lazy" /></button>';
+      }).join("") + "</div>"
+    : "";
   box.innerHTML =
-    '<div class="tile" aria-hidden="true">' + tileHtml(p, true) + "</div>" +
+    '<div class="detail-media"><div class="tile">' + tileHtml(p, true, detailImgUrl) + "</div>" + thumbs +
+    (p.imgs.length ? '<p class="photo-count">商品写真 ' + p.imgs.length + '枚（devストア登録済み）</p>' : "") + "</div>" +
     "<div>" +
       '<div class="cat">' + esc((p.productType || "LEATHER JACKET").toUpperCase()) + " — TOUR RECORD</div>" +
       "<h2>" + esc(p.name) + "</h2>" +
@@ -554,7 +578,14 @@ function renderDetail(){
       "価格・在庫可否はdevストアの実データです。登録時は全バリエーション在庫3点。在庫数はAPI権限の都合で表示できません。</div>" +
     "</div>";
   box.querySelectorAll("[data-var]").forEach(function(b){
-    b.addEventListener("click", function(){ detailVariantId = b.dataset.var; renderDetail(); });
+    b.addEventListener("click", function(){
+      detailVariantId = b.dataset.var;
+      var nv = selVariant(); if (nv && nv.img) detailImgUrl = nv.img;
+      renderDetail();
+    });
+  });
+  box.querySelectorAll("[data-img]").forEach(function(b){
+    b.addEventListener("click", function(){ detailImgUrl = b.dataset.img; renderDetail(); });
   });
   document.getElementById("qMinus").addEventListener("click", function(){
     detailQty = Math.max(1, detailQty - 1); document.getElementById("qVal").textContent = detailQty;
@@ -585,7 +616,7 @@ var CART_FIELDS =
   "lines(first: 30) { nodes { id quantity " +
   "  cost { totalAmount { amount currencyCode } } " +
   "  merchandise { ... on ProductVariant { id title " +
-  "    price { amount currencyCode } product { title handle } } } } }";
+  "    price { amount currencyCode } image { url altText } product { title handle } } } } }";
 function cartMutation(name, query, variables){
   return api(query, variables).then(function(data){
     var res = data[name];
@@ -633,9 +664,12 @@ function renderCart(){
   }
   body.innerHTML = lines.map(function(l){
     var m = l.merchandise;
-    return '<div class="line-item">' +
+    return '<div class="line-item"><div class="li-top">' +
+      (m.image && m.image.url ? '<img class="li-thumb" src="' + esc(m.image.url) + '" alt="' + esc(m.product.title) + '" />' : "") +
+      "<div>" +
       '<div class="li-name">' + esc(m.product.title) + "</div>" +
       '<div class="li-var">' + esc(m.title) + " ／ " + yen(parseFloat(m.price.amount)) + "</div>" +
+      "</div></div>" +
       '<div class="li-row"><span class="qty sm">' +
         '<button type="button" data-dec="' + esc(l.id) + '" aria-label="数量を減らす">−</button>' +
         "<span>" + l.quantity + "</span>" +
@@ -658,13 +692,21 @@ function renderCart(){
     if (cart && cart.checkoutUrl) window.location.href = cart.checkoutUrl;
   });
 }
+var drawerTimer = null;
 function openCart(){
-  document.getElementById("drawer").classList.add("open");
+  var d = document.getElementById("drawer");
+  clearTimeout(drawerTimer);
+  d.hidden = false;
+  void d.offsetWidth;
+  d.classList.add("open");
   document.getElementById("scrim").classList.add("open");
 }
 function closeCart(){
-  document.getElementById("drawer").classList.remove("open");
+  var d = document.getElementById("drawer");
+  d.classList.remove("open");
   document.getElementById("scrim").classList.remove("open");
+  clearTimeout(drawerTimer);
+  drawerTimer = setTimeout(function(){ if (!d.classList.contains("open")) d.hidden = true; }, 320);
 }
 document.getElementById("cartOpen").addEventListener("click", openCart);
 document.getElementById("cartClose").addEventListener("click", closeCart);
@@ -682,18 +724,20 @@ var SAMPLES = {
 "      title  handle  description  productType  tags",
 "      availableForSale",
 "      featuredImage { url altText }",
+"      images(first: 10) { nodes { url altText } }  # 商品写真30枚登録済み",
 "      variants(first: 30) {",
 "        nodes {",
 "          id  title  availableForSale",
 "          price { amount currencyCode }",
 "          selectedOptions { name value }  # カラー / サイズ",
+"          image { url }  # バリエーション写真（色違い切り替え用）",
 "        }",
 "      }",
 "    }",
 "  }",
 "}",
 "",
-"# → 11商品・24バリエーション（全バリエーション在庫3点で登録）",
+"# → 11商品・24バリエーション・商品写真30枚（在庫は各3点で登録）",
 "# → アウトドア版は tag:national-point-outdoor-test で分離"
   ].join("\n"),
   cart: [
